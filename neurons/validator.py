@@ -32,7 +32,12 @@ def query_miner(base_url: str, hotkey: str, rnd: Round) -> None:
 
     commit = post("/commit", rnd.challenge.to_json(), {"X-Miner-Hotkey": hotkey})
     rnd.commit(hotkey, commit["commitment"])
-    reveal = post("/reveal", json.dumps({"challenge_id": rnd.challenge.challenge_id}))
+    # Stateless miners hold nothing between phases, so reveal re-sends
+    # the challenge and the miner recomputes answer and salt.
+    reveal = post("/reveal", json.dumps({
+        "challenge_id": rnd.challenge.challenge_id,
+        "challenge": json.loads(rnd.challenge.to_json()),
+    }), {"X-Miner-Hotkey": hotkey})
     rnd.reveal(hotkey, Answer(clusters=reveal["clusters"]), reveal["salt"])
 
 
@@ -67,8 +72,10 @@ def chain_loop(netuid: int, network: str, wallet: str, hotkey: str) -> None:
         for neuron in metagraph.neurons:
             if not neuron.axon:
                 continue
+            # Axons on port 443 are HTTPS endpoints, others plain HTTP.
+            scheme = "https" if str(neuron.axon).endswith(":443") else "http"
             try:
-                query_miner(f"http://{neuron.axon}", neuron.hotkey, rnd)
+                query_miner(f"{scheme}://{neuron.axon}", neuron.hotkey, rnd)
             except Exception as exc:  # miner offline scores nothing this round
                 print(f"miner {neuron.hotkey} unreachable: {exc}")
         result = rnd.settle()

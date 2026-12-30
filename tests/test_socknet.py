@@ -2,6 +2,12 @@ import unittest
 
 from socknet.generator import DIFFICULTY, generate_challenge
 from socknet.miner import detect, is_edge, pair_score
+from socknet.miner_service import (
+    challenge_from_reveal_body,
+    commit_payload,
+    derive_salt,
+    reveal_payload,
+)
 from socknet.protocol import Answer, Challenge, Node, commitment_for, verify_commitment
 from socknet.scoring import apply_duplicate_rules, score_answer, weights_from_scores
 from socknet.simulation import run_simulation
@@ -148,6 +154,32 @@ class TestCommitReveal(unittest.TestCase):
         result = rnd.settle()
         self.assertGreater(result["scores"]["honest"], 0.5)
         self.assertEqual(result["scores"]["copycat"], 0.0)
+
+
+class TestStatelessMinerService(unittest.TestCase):
+    def test_commit_reveal_across_fresh_instances(self):
+        # No shared state: commit and reveal computed independently
+        # from secret plus challenge must still verify and score.
+        rnd = Round(seed=42)
+        commit = commit_payload("test-secret", "miner1", rnd.challenge)
+        rnd.commit("miner1", commit["commitment"])
+        reveal = reveal_payload("test-secret", "miner1", rnd.challenge)
+        valid = rnd.reveal("miner1", Answer(clusters=reveal["clusters"]), reveal["salt"])
+        self.assertTrue(valid)
+        self.assertGreater(rnd.settle()["scores"]["miner1"], 0.3)
+
+    def test_salt_depends_on_secret_hotkey_and_challenge(self):
+        challenge, _ = generate_challenge(seed=5)
+        base = derive_salt("s1", "miner1", challenge)
+        self.assertNotEqual(base, derive_salt("s2", "miner1", challenge))
+        self.assertNotEqual(base, derive_salt("s1", "miner2", challenge))
+        other, _ = generate_challenge(seed=6)
+        other.challenge_id = challenge.challenge_id
+        self.assertNotEqual(base, derive_salt("s1", "miner1", other))
+
+    def test_reveal_body_must_carry_challenge(self):
+        with self.assertRaises(ValueError):
+            challenge_from_reveal_body('{"challenge_id": "round-1"}')
 
 
 class TestSimulation(unittest.TestCase):

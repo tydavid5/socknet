@@ -1,0 +1,10 @@
+.venv/
+.wallets/
+demo-video/
+site/
+docs/
+tests/
+neurons/
+proof.json
+__pycache__/
+*.pyc

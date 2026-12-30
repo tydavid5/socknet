@@ -61,7 +61,7 @@ python3 -m venv .venv
 .venv/bin/btcli --version
 ```
 
-Live on Bittensor testnet as NetUID 825, name Socknet, started Dec 30, 2026. Validator UID 0, miner UID 1. Full wallet, faucet and subnet steps are in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
+Live on Bittensor testnet as NetUID 825, name Socknet, started Dec 30, 2026. Validator UID 0, miner UID 1, axon published on chain. The reference miner also runs as a stateless serverless function at https://socknet-miner.vercel.app, POST /commit then POST /reveal with the challenge re-sent, GET /health. Full wallet, faucet, subnet and endpoint steps, including the raw IP versus hostname limit, are in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
 
 ## Honest limits
 
@@ -80,7 +80,9 @@ Live on Bittensor testnet as NetUID 825, name Socknet, started Dec 30, 2026. Val
 - `socknet/scoring.py`, precision weighted scoring and duplicate rules.
 - `socknet/validator.py`, one full round, chain free.
 - `socknet/simulation.py`, honest against copycat against flag everything.
+- `socknet/miner_service.py`, stateless commit and reveal logic shared by both miner hosts.
 - `neurons/miner.py`, miner HTTP service.
+- `api/miner.py`, same miner as a Vercel serverless function.
 - `neurons/validator.py`, validator loop and weight setting.
 - `tests/test_socknet.py`, scoring and cheat tests.
 - `site/`, static proof page with judge path, logo and favicon. Live at https://socknet.vercel.app, or serve locally with `python3 -m http.server -d site`.

@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"/api/miner?route=commit","source":"/commit"},{"destination":"/api/miner?route=reveal","source":"/reveal"},{"destination":"/api/miner?route=health","source":"/health"}]}
