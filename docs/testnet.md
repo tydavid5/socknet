@@ -88,3 +88,12 @@ These steps create keys. The owner runs them himself, on his own machine, and ke
 - Two miner round over HTTPS, same challenge, medium difficulty, seed 42, challenge id netuid825-two-miner-42. Full miner UID 1: score 0.9583, 23 true flags, 0 false flags, 1 miss, precision 1.0, commitment valid. Wallet only miner UID 2: score 0.4583, 11 true flags, 0 false flags, 13 misses, precision 1.0, commitment valid. Weights proportional to score: UID 1 gets 0.6765, UID 2 gets 0.3235.
 - Weights committed on chain at extrinsic 8776602-0007, timelocked commit reveal, fee 0, reveal round 35288048. Read back at block 8776605: UID 0 last_update 8776602, revealed weights still the previous [(1, 65535)] until the timelock reveals at the next epoch step, estimated block 8776931, tempo 360. Split incentive for UID 2 is therefore expected after the reveal epoch and the following step, estimated block 8777291. Not claimed until read on chain.
 - Balances at blocks 8776605 to 8776607: owner 6.694 test TAO free, alpha value 1.686, total 8.381. Miner UID 1 coldkey 0.231 free, alpha value 0.648, total 0.879. Miner2 coldkey 0.210 free, no alpha yet.
+
+## Split incentive landed, Dec 31, 2026
+
+- Read on Bittensor testnet at block 8777336, NetUID 825, tempo 360, last epoch step at block 8777291, 45 blocks since that step. That step is the split incentive step estimated in the section above.
+- Revealed weights for validator UID 0, read through the SDK weights read: UID 1 gets 0.6764693738516485, UID 2 gets 0.32353062614835154. No timelocked weight commits were pending at that read. Validator UID 0 last_update is still 8776602, the block where the split weights were committed.
+- UID 0, validator: validator permit true, active true, incentive 0, dividends 1.0, emission 147.600824040 alpha, alpha stake 698.083110987 alpha.
+- UID 1, full miner: validator permit true, active true, incentive 0.6764629587243458, consensus 0.6764629587243458, raw incentive 44332 of 65535, dividends 0, emission 99.847436968 alpha, alpha stake 395.049085106 alpha.
+- UID 2, wallet_only miner: validator permit false, active true, incentive 0.32352178225375755, consensus 0.32352178225375755, raw incentive 21202 of 65535, dividends 0, emission 47.753387002 alpha, alpha stake 47.753387014 alpha.
+- The split matches the two miner scores, 0.9583 for the full miner and 0.4583 for the wallet_only miner, with weights 0.6765 to UID 1 and 0.3235 to UID 2 set proportional to score. Both miners now earn incentive and emission on testnet, not only the first miner. Test tokens only.
