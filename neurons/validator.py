@@ -27,7 +27,16 @@ def query_miner(base_url: str, hotkey: str, rnd: Round) -> None:
         req = urllib.request.Request(
             base_url + path, data=payload.encode(),
             headers={"Content-Type": "application/json", **(headers or {})})
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        # Explicit http/https proxies only: an ALL_PROXY socks entry in
+        # the environment otherwise breaks urllib on some hosts.
+        proxies = {k: os.environ[k] for k in
+                   ("https_proxy", "http_proxy", "HTTPS_PROXY", "HTTP_PROXY")
+                   if os.environ.get(k)}
+        proxies = {k.lower().replace("_proxy", ""): v
+                   for k, v in proxies.items()}
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler(proxies))
+        with opener.open(req, timeout=90) as resp:
             return json.loads(resp.read().decode())
 
     commit = post("/commit", rnd.challenge.to_json(), {"X-Miner-Hotkey": hotkey})

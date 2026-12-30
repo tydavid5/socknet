@@ -81,8 +81,23 @@ def is_edge(a: Node, b: Node) -> bool:
     return families >= MIN_SIGNAL_FAMILIES and sum(sig.values()) >= EDGE_THRESHOLD
 
 
-def detect(challenge: Challenge) -> Answer:
+STRATEGIES = ("full", "wallet_only")
+
+
+def detect(challenge: Challenge, strategy: str = "full") -> Answer:
+    """Full detector, or the honest weaker wallet_only strategy.
+
+    wallet_only is a labelled partial detector used to prove weight
+    splitting between competing miners: it ignores every social node,
+    so it can only ever find wallet rings and must score below the
+    full detector on a mixed challenge. It is not a cheat, it simply
+    does less work, and the validator pays it proportionally less.
+    """
+    if strategy not in STRATEGIES:
+        raise ValueError(f"unknown strategy: {strategy}")
     nodes = challenge.nodes
+    if strategy == "wallet_only":
+        nodes = [n for n in nodes if n.kind == "wallet"]
     parent = {n.node_id: n.node_id for n in nodes}
 
     def find(x):

@@ -37,7 +37,7 @@ class handler(BaseHTTPRequestHandler):
         return route or parsed.path.strip("/").split("/")[-1]
 
     def do_GET(self) -> None:  # noqa: N802, stdlib name
-        self._send({"service": "socknet-miner", "status": "ok", "netuid": 825})
+        self._send({"service": "socknet-miner", "status": "ok", "netuid": 825, "strategy": os.environ.get("SOCKNET_MINER_STRATEGY", "full")})
 
     def do_POST(self) -> None:  # noqa: N802, stdlib name
         secret = os.environ.get("SOCKNET_MINER_SECRET", "")
@@ -50,10 +50,10 @@ class handler(BaseHTTPRequestHandler):
         try:
             route = self._route()
             if route == "commit":
-                self._send(commit_payload(secret, hotkey, Challenge.from_json(raw)))
+                self._send(commit_payload(secret, hotkey, Challenge.from_json(raw), strategy=os.environ.get("SOCKNET_MINER_STRATEGY", "full")))
             elif route == "reveal":
                 challenge = challenge_from_reveal_body(raw)
-                self._send(reveal_payload(secret, hotkey, challenge))
+                self._send(reveal_payload(secret, hotkey, challenge, strategy=os.environ.get("SOCKNET_MINER_STRATEGY", "full")))
             else:
                 self._send({"error": "not found"}, 404)
         except Exception as exc:

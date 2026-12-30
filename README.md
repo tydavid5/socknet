@@ -61,7 +61,9 @@ python3 -m venv .venv
 .venv/bin/btcli --version
 ```
 
-Live on Bittensor testnet as NetUID 825, name Socknet, started Dec 30, 2026. Validator UID 0, miner UID 1, axon published on chain. The reference miner also runs as a stateless serverless function at https://socknet-miner.vercel.app, POST /commit then POST /reveal with the challenge re-sent, GET /health. Full wallet, faucet, subnet and endpoint steps, including the raw IP versus hostname limit, are in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
+Live on Bittensor testnet as NetUID 825, name Socknet, started Dec 30, 2026. Validator UID 0 with permit true, full miner UID 1, and a second honest weaker miner UID 2 running the labelled wallet_only strategy, which ignores social nodes and can only find wallet rings. Both axons are published on chain. The miners run as stateless serverless functions at https://socknet-miner.vercel.app (strategy full) and https://socknet-miner2.vercel.app (strategy wallet_only), POST /commit then POST /reveal with the challenge re-sent, GET /health. Strategy is set with the SOCKNET_MINER_STRATEGY environment variable.
+
+Proof money moves, read on chain Dec 30, 2026: after the epoch step at block 8776571, miner UID 1 incentive was 1.0 with emission 147.600824040 alpha, and validator UID 0 dividends were 1.0. Then both miners answered the same medium challenge, seed 42, over HTTPS. Full miner scored 0.9583 with 23 true flags and 0 false flags. Wallet only miner scored 0.4583 with 11 true flags and 0 false flags. Weights proportional to score, 0.6765 to UID 1 and 0.3235 to UID 2, were committed on chain at extrinsic 8776602-0007 under timelocked commit reveal. The split reveals at the next epoch step, estimated block 8776931, and split incentive is expected after the following step, estimated block 8777291. That last part is not claimed until it is read on chain. Full detail, including the raw IP versus hostname limit, is in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
 
 ## Honest limits
 

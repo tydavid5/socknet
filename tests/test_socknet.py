@@ -177,6 +177,23 @@ class TestStatelessMinerService(unittest.TestCase):
         other.challenge_id = challenge.challenge_id
         self.assertNotEqual(base, derive_salt("s1", "miner1", other))
 
+    def test_wallet_only_strategy_is_weaker_and_labelled(self):
+        # Partial detector: ignores social nodes, so on a mixed
+        # challenge it scores below full but above zero, and its
+        # commit and reveal still verify statelessly.
+        rnd = Round(seed=42, difficulty="easy")
+        full = score_answer(detect(rnd.challenge), rnd.truth)
+        weak_ans = detect(rnd.challenge, strategy="wallet_only")
+        weak = score_answer(weak_ans, rnd.truth)
+        self.assertGreater(weak["score"], 0.0)
+        self.assertLess(weak["score"], full["score"])
+        commit = commit_payload("s", "miner2", rnd.challenge, strategy="wallet_only")
+        rnd.commit("miner2", commit["commitment"])
+        reveal = reveal_payload("s", "miner2", rnd.challenge, strategy="wallet_only")
+        self.assertTrue(rnd.reveal("miner2", Answer(clusters=reveal["clusters"]), reveal["salt"]))
+        with self.assertRaises(ValueError):
+            detect(rnd.challenge, strategy="nope")
+
     def test_reveal_body_must_carry_challenge(self):
         with self.assertRaises(ValueError):
             challenge_from_reveal_body('{"challenge_id": "round-1"}')

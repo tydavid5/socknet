@@ -16,7 +16,7 @@ import hashlib
 import hmac
 import json
 
-from .miner import detect
+from .miner import STRATEGIES, detect
 from .protocol import Challenge, commitment_for
 
 
@@ -26,14 +26,16 @@ def derive_salt(secret: str, hotkey: str, challenge: Challenge) -> str:
     return hmac.new(secret.encode(), payload.encode(), hashlib.sha256).hexdigest()[:32]
 
 
-def commit_payload(secret: str, hotkey: str, challenge: Challenge) -> dict:
-    answer = detect(challenge)
+def commit_payload(secret: str, hotkey: str, challenge: Challenge,
+                   strategy: str = "full") -> dict:
+    answer = detect(challenge, strategy=strategy)
     salt = derive_salt(secret, hotkey, challenge)
     return {"commitment": commitment_for(answer, salt, hotkey)}
 
 
-def reveal_payload(secret: str, hotkey: str, challenge: Challenge) -> dict:
-    answer = detect(challenge)
+def reveal_payload(secret: str, hotkey: str, challenge: Challenge,
+                   strategy: str = "full") -> dict:
+    answer = detect(challenge, strategy=strategy)
     salt = derive_salt(secret, hotkey, challenge)
     return {"clusters": answer.clusters, "salt": salt}
 

@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self) -> None:  # noqa: N802, stdlib name
-        self._send({"service": "socknet-miner", "status": "ok"})
+        self._send({"service": "socknet-miner", "status": "ok", "strategy": os.environ.get("SOCKNET_MINER_STRATEGY", "full")})
 
     def do_POST(self) -> None:  # noqa: N802, stdlib name
         length = int(self.headers.get("Content-Length", 0))
@@ -54,10 +54,10 @@ class Handler(BaseHTTPRequestHandler):
         hotkey = self.headers.get("X-Miner-Hotkey", "miner")
         try:
             if self.path == "/commit":
-                self._send(commit_payload(SECRET, hotkey, Challenge.from_json(raw)))
+                self._send(commit_payload(SECRET, hotkey, Challenge.from_json(raw), strategy=os.environ.get("SOCKNET_MINER_STRATEGY", "full")))
             elif self.path == "/reveal":
                 challenge = challenge_from_reveal_body(raw)
-                self._send(reveal_payload(SECRET, hotkey, challenge))
+                self._send(reveal_payload(SECRET, hotkey, challenge, strategy=os.environ.get("SOCKNET_MINER_STRATEGY", "full")))
             else:
                 self._send({"error": "not found"}, 404)
         except Exception as exc:
