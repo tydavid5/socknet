@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socknet. Many faces. One hand.</title>
+<meta name="description" content="Socknet is a Bittensor subnet that pays miners only for a sybil ring a validator can prove. Wallet rings and social rings, false flags punished hardest.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0e0e10; color: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.45; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header { border-bottom: 1px solid #26262b; position: sticky; top: 0; background: #0e0e10; z-index: 10; }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .bar img { width: 46px; height: 46px; border-radius: 11px; }
+  .brand { font-size: 21px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand small { display: block; font-size: 11px; font-weight: 600; color: #a3a099; letter-spacing: 1.4px; text-transform: uppercase; }
+  nav { margin-left: auto; display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
+  nav a { text-decoration: none; color: #c9c5bd; }
+  nav a:hover { color: #f4f1ea; }
+  .pill { border: 1px solid #3a3a40; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; color: #f0a583; white-space: nowrap; }
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; padding: 48px 0 34px; align-items: start; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #e4572e; margin-bottom: 14px; }
+  h1 { font-size: 46px; line-height: 1.08; font-weight: 850; letter-spacing: -0.8px; max-width: 520px; }
+  h1 .hand { box-shadow: inset 0 -0.32em 0 rgba(228, 87, 46, 0.55); }
+  .lede { margin-top: 18px; font-size: 18px; color: #d6d2c9; max-width: 560px; }
+  .cta-row { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 20px; border-radius: 10px; border: 1px solid #3a3a40; background: #1a1a1d; color: #f4f1ea; cursor: pointer; }
+  .btn.primary { background: #e4572e; border-color: #e4572e; color: #ffffff; }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:disabled { opacity: 0.45; cursor: default; filter: none; }
+  .hero-note { margin-top: 14px; font-size: 13px; color: #a3a099; }
+  .phone { background: #151517; border: 1px solid #2c2c31; border-color: #2c2c31; border-radius: 26px; padding: 16px; max-width: 400px; justify-self: end; width: 100%; }
+  .phone-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .phone-top b { font-size: 15px; }
+  .sim-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #0e0e10; background: #f0a583; border-radius: 6px; padding: 3px 7px; }
+  .feed { display: flex; flex-direction: column; gap: 9px; }
+  .feed-item { background: #1c1c1f; border: 1px solid #2c2c31; border-radius: 13px; padding: 11px 12px; display: flex; gap: 11px; align-items: flex-start; }
+  .avatar { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: #2e2e33; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #f0a583; }
+  .feed-item p { font-size: 13.5px; color: #e8e4db; }
+  .feed-item p b { color: #ffffff; }
+  .feed-item .meta { font-size: 12px; color: #a3a099; margin-top: 2px; }
+  .verdict { margin-left: auto; flex: 0 0 auto; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 3px 7px; }
+  .verdict.ring { background: #e4572e; color: #ffffff; }
+  .verdict.clear { background: #2e4034; color: #b9d9c2; }
+  .verdict.held { background: #3a3a40; color: #ddd8cc; }
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #26262b; border-radius: 16px; overflow: hidden; margin: 10px 0 44px; }
+  .num { padding: 20px; background: #141416; border-right: 1px solid #26262b; }
+  .num:last-child { border-right: none; }
+  .num .big { font-size: 38px; font-weight: 850; letter-spacing: -0.5px; }
+  .num .big.hot { color: #e4572e; }
+  .num .label { font-size: 13px; color: #a3a099; margin-top: 4px; }
+  section { padding: 34px 0; border-top: 1px solid #26262b; scroll-margin-top: 76px; }
+  h2 { font-size: 32px; font-weight: 850; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .sub { color: #c9c5bd; max-width: 680px; margin-bottom: 22px; }
+  .judge { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+  .stage { background: #141416; border: 1px solid #26262b; border-radius: 16px; padding: 14px; }
+  .stage-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; color: #a3a099; font-weight: 700; }
+  #graph { width: 100%; height: auto; display: block; }
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step-btn { text-align: left; width: 100%; }
+  .step-btn .n { color: #e4572e; font-weight: 850; margin-right: 8px; }
+  .status { background: #1c1c1f; border: 1px solid #2c2c31; border-radius: 12px; padding: 13px 14px; font-size: 14.5px; color: #e8e4db; min-height: 66px; }
+  .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .score-card { background: #141416; border: 1px solid #26262b; border-radius: 13px; padding: 13px; }
+  .score-card .who { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #a3a099; }
+  .score-card .val { font-size: 30px; font-weight: 850; margin: 4px 0; }
+  .score-card .det { font-size: 12.5px; color: #c9c5bd; }
+  .score-card.win { border-color: #e4572e; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card { background: #141416; border: 1px solid #26262b; border-radius: 14px; padding: 18px; }
+  .card .n { font-size: 13px; font-weight: 850; color: #e4572e; letter-spacing: 1.5px; }
+  .card h3 { font-size: 17px; margin: 8px 0 6px; }
+  .card p { font-size: 14px; color: #c9c5bd; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid #26262b; }
+  th { color: #a3a099; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .table-wrap { overflow-x: auto; border: 1px solid #26262b; border-radius: 14px; background: #141416; }
+  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  footer { border-top: 1px solid #26262b; padding: 26px 0 40px; color: #a3a099; font-size: 13.5px; }
+  .foot { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .foot img { width: 36px; height: 36px; border-radius: 8px; }
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 32px; }
+    h1 { font-size: 38px; }
+    .phone { justify-self: stretch; max-width: none; }
+    .numbers { grid-template-columns: 1fr 1fr; }
+    .num { border-bottom: 1px solid #26262b; }
+    .judge { grid-template-columns: 1fr; }
+    .grid4 { grid-template-columns: 1fr 1fr; }
+    .limits { grid-template-columns: 1fr; }
+    .scores { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .grid4 { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+    .num .big { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <img src="logo.svg" alt="Socknet logo">
+    <div class="brand">Socknet<small>Many faces. One hand.</small></div>
+    <nav>
+      <a href="#judge">Judge path</a>
+      <a href="#how">How it works</a>
+      <a href="#proof">Proof</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <span class="pill">Track 1 subnet</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="kicker">Sybil ring detection subnet</p>
+      <h1>Prove the <span class="hand">hand</span>. Get paid.</h1>
+      <p class="lede">Airdrops and rewards pay many wallets and accounts run by one person, because proving it is nobody's paid job. Socknet makes it a paid job. Miners earn only for a ring a validator can prove, and flagging an innocent costs three times a miss.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#judge">Run the judge path</a>
+        <a class="btn" href="#proof">See measured proof</a>
+      </div>
+      <p class="hero-note">Wallet rings and social rings. Planted ground truth, commit then reveal, precision first. Numbers on this page are from local simulation rounds, labelled as simulation.</p>
+    </div>
+    <div class="phone" aria-label="Flagged rings feed, simulation data">
+      <div class="phone-top"><b>Flagged rings feed</b><span class="sim-tag">Simulation</span></div>
+      <div class="feed">
+        <div class="feed-item">
+          <div class="avatar">W7</div>
+          <div><p><b>Wallet ring, 7 wallets</b> funded in one burst, same amounts, shared counterparties.</p><p class="meta">Round sim-42, hard. Signals agree: funder, timing, amounts.</p></div>
+          <span class="verdict ring">Ring</span>
+        </div>
+        <div class="feed-item">
+          <div class="avatar">S4</div>
+          <div><p><b>Social ring, 4 accounts</b> posting paraphrased text inside the same minute.</p><p class="meta">Round sim-42, hard. Signals agree: text, timing, follow graph.</p></div>
+          <span class="verdict ring">Ring</span>
+        </div>
+        <div class="feed-item">
+          <div class="avatar">W1</div>
+          <div><p><b>One wallet</b> shares a big exchange funder with a ring. Nothing else agrees.</p><p class="meta">Decoy innocent. One signal never convicts.</p></div>
+          <span class="verdict clear">Clear</span>
+        </div>
+        <div class="feed-item">
+          <div class="avatar">S2</div>
+          <div><p><b>Two accounts</b> posted the same trending text at a busy time.</p><p class="meta">Held, not flagged. Weak members are missed on purpose.</p></div>
+          <span class="verdict held">Held</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="numbers" aria-label="Measured simulation numbers">
+    <div class="num"><div class="big">0.996</div><div class="label">Precision, hard rounds average, 50 seeds. Almost no innocents flagged.</div></div>
+    <div class="num"><div class="big">0.558</div><div class="label">Recall, hard rounds average. Real misses, stated plainly.</div></div>
+    <div class="num"><div class="big hot">3x</div><div class="label">Cost of a false flag against a miss. Flagging everyone scores zero.</div></div>
+    <div class="num"><div class="big">0</div><div class="label">Copycat score. Commit then reveal, copied answers do not match.</div></div>
+  </div>
+
+  <section id="judge">
+    <h2>Judge path, three clicks</h2>
+    <p class="sub">Plant a ring, commit answers before anyone can copy, then reveal and score against the planted truth. Scores below load from the real simulation proof file, round sim-42, hard difficulty, 100 nodes, 4 rings, 24 ring members. The graph is a simplified view.</p>
+    <div class="judge">
+      <div class="stage">
+        <div class="stage-head"><span>Ring graph, simplified view</span><span class="sim-tag">Simulation</span></div>
+        <svg id="graph" viewBox="0 0 560 380" role="img" aria-label="Graph of accounts, ring members collapse into one hand when revealed"></svg>
+      </div>
+      <div>
+        <div class="steps">
+          <button class="btn step-btn" id="btn-plant"><span class="n">1</span>Plant a ring</button>
+          <button class="btn step-btn" id="btn-commit" disabled><span class="n">2</span>Miners commit answers</button>
+          <button class="btn step-btn" id="btn-reveal" disabled><span class="n">3</span>Reveal and score</button>
+          <button class="btn step-btn" id="btn-reset" disabled>Reset round</button>
+        </div>
+        <p class="status" id="status" style="margin-top:12px;">No round planted yet. Click plant a ring. The validator hides 24 ring members among 76 innocents, including decoys who share one strong signal.</p>
+        <div class="scores">
+          <div class="score-card" id="card-honest"><div class="who">Honest miner</div><div class="val" id="score-honest">?</div><div class="det" id="det-honest">Waiting for reveal.</div></div>
+          <div class="score-card" id="card-copycat"><div class="who">Copycat</div><div class="val" id="score-copycat">?</div><div class="det" id="det-copycat">Waiting for reveal.</div></div>
+          <div class="score-card" id="card-flagger"><div class="who">Flag everything</div><div class="val" id="score-flagger">?</div><div class="det" id="det-flagger">Waiting for reveal.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">One flow, end to end. The validator knows the truth because it planted the ring, so scoring is exact, not opinion.</p>
+    <div class="grid4">
+      <div class="card"><div class="n">STEP 1</div><h3>Plant</h3><p>Validator plants synthetic wallet rings and social rings among innocent controls, at easy, medium and hard difficulty.</p></div>
+      <div class="card"><div class="n">STEP 2</div><h3>Commit</h3><p>Miners analyse funding, timing, amounts, counterparties, text and follow graphs, then send a hash commitment of their answer.</p></div>
+      <div class="card"><div class="n">STEP 3</div><h3>Reveal</h3><p>After commitments close, miners reveal answer and salt. A copied answer fails its own commitment check.</p></div>
+      <div class="card"><div class="n">STEP 4</div><h3>Score and pay</h3><p>False flags cost three times misses. Scores become weights, set on chain once per tempo.</p></div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>Measured, not staged</h2>
+    <p class="sub">Reference miner, 50 seeds per difficulty, 100 nodes and 24 ring members per round, local simulation. Hard rounds are meant to be missed in part. Precision stays high because a false flag harms an innocent user.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Difficulty</th><th>Score min / avg / max</th><th>Precision avg</th><th>Recall avg</th><th>False flags in 50 rounds</th></tr></thead>
+        <tbody>
+          <tr><td>Easy</td><td>0.875 / 0.978 / 1.000</td><td>0.993</td><td>1.000</td><td>9</td></tr>
+          <tr><td>Medium</td><td>0.542 / 0.847 / 1.000</td><td>0.995</td><td>0.862</td><td>6</td></tr>
+          <tr><td>Hard</td><td>0.250 / 0.550 / 0.833</td><td>0.996</td><td>0.558</td><td>3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:16px;">Round sim-42 in full: honest miner flags 11 of 24 ring members, 0 innocents, score 0.4583, takes all the weight. Copycat scores 0, commitment invalid. Flag everything catches all 24 and 76 innocents, precision 0.24, score 0.</p>
+  </section>
+
+  <section id="limits">
+    <h2>Honest limits</h2>
+    <p class="sub">What Socknet does not do, stated before a judge has to find it.</p>
+    <div class="limits">
+      <div class="card"><h3>Planted truth, evolving rings</h3><p>Planted rings prove a miner detects the patterns the validator plants. Real rings that behave differently are harder, so the generator must keep evolving.</p></div>
+      <div class="card"><h3>Precision bought with recall</h3><p>Weak members are missed on purpose when signals do not agree. On hard rounds the reference miner recalls about 56 percent.</p></div>
+      <div class="card"><h3>Careful operators still pass</h3><p>Separate funding, staggered timing and unique posts can look innocent. Socknet raises the cost of faking a crowd, it does not make it impossible.</p></div>
+      <div class="card"><h3>Validator is a trust point</h3><p>The validator holds the planted truth in this first version. Rounds should be committed on chain before miners answer. Social signals use public or consented data only.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="logo.svg" alt="Socknet logo">
+    <span><b>Socknet.</b> Built for the Bittensor Global Hackathon, Track 1, Build a Subnet. Testnet subnet creation pending test TAO, no mainnet, no real funds.</span>
+    <span>All numbers on this page are local simulation data, labelled simulation.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var fallback = {
+    detail: {
+      honest: { final_score: 0.4583, true_positives: 11, false_positives: 0, precision: 1.0, recall: 0.4583, commitment_valid: true },
+      copycat: { final_score: 0.0, true_positives: 0, false_positives: 0, precision: 0.0, recall: 0.0, commitment_valid: false },
+      flagger: { final_score: 0.0, true_positives: 24, false_positives: 76, precision: 0.24, recall: 1.0, commitment_valid: true }
+    },
+    weights: { honest: 1.0, copycat: 0.0, flagger: 0.0 }
+  };
+  var proof = fallback;
+  fetch("proof.json").then(function (r) { return r.json(); }).then(function (j) { proof = j; }).catch(function () { proof = fallback; });
+
+  var svg = document.getElementById("graph");
+  var NS = "http://www.w3.org/2000/svg";
+  var seed = 42;
+  function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  var nodes = [];
+  var TOTAL = 40, RING = 10;
+  for (var i = 0; i < TOTAL; i++) {
+    nodes.push({
+      x: 30 + rnd() * 500, y: 26 + rnd() * 300,
+      ring: i < RING, el: null, line: null
+    });
+  }
+  var handX = 280, handY = 348;
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    nodes.forEach(function (n) {
+      var line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", n.x); line.setAttribute("y1", n.y);
+      line.setAttribute("x2", handX); line.setAttribute("y2", handY);
+      line.setAttribute("stroke", "#e4572e"); line.setAttribute("stroke-width", "1.4");
+      line.setAttribute("opacity", "0");
+      line.style.transition = "opacity 0.7s ease";
+      svg.appendChild(line); n.line = line;
+    });
+    nodes.forEach(function (n) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", n.x); c.setAttribute("cy", n.y);
+      c.setAttribute("r", n.ring ? 8 : 6);
+      c.setAttribute("fill", "#8f8b84");
+      c.style.transition = "cx 0.9s ease, cy 0.9s ease, fill 0.5s ease";
+      svg.appendChild(c); n.el = c;
+      var e1 = document.createElementNS(NS, "circle");
+      e1.setAttribute("cx", n.x - 2.4); e1.setAttribute("cy", n.y - 1); e1.setAttribute("r", 1.3);
+      e1.setAttribute("fill", "#0e0e10"); e1.style.transition = "cx 0.9s ease, cy 0.9s ease";
+      svg.appendChild(e1); n.e1 = e1;
+      var e2 = document.createElementNS(NS, "circle");
+      e2.setAttribute("cx", n.x + 2.4); e2.setAttribute("cy", n.y - 1); e2.setAttribute("r", 1.3);
+      e2.setAttribute("fill", "#0e0e10"); e2.style.transition = "cx 0.9s ease, cy 0.9s ease";
+      svg.appendChild(e2); n.e2 = e2;
+    });
+    var hand = document.createElementNS(NS, "path");
+    hand.setAttribute("d", "M252 372c0-15 12-24 28-24s28 9 28 24c0 6-4 8-10 8h-36c-6 0-10-2-10-8z");
+    hand.setAttribute("fill", "#e4572e"); hand.setAttribute("id", "hand-shape");
+    hand.style.opacity = "0"; hand.style.transition = "opacity 0.7s ease";
+    svg.appendChild(hand);
+  }
+  draw();
+
+  var status = document.getElementById("status");
+  var bPlant = document.getElementById("btn-plant");
+  var bCommit = document.getElementById("btn-commit");
+  var bReveal = document.getElementById("btn-reveal");
+  var bReset = document.getElementById("btn-reset");
+
+  function setScores(show) {
+    var d = proof.detail;
+    function fmt(v) { return show ? Number(v).toFixed(4) : "?"; }
+    document.getElementById("score-honest").textContent = fmt(d.honest.final_score);
+    document.getElementById("score-copycat").textContent = fmt(d.copycat.final_score);
+    document.getElementById("score-flagger").textContent = fmt(d.flagger.final_score);
+    document.getElementById("det-honest").textContent = show ? d.honest.true_positives + " true flags, " + d.honest.false_positives + " false flags, precision " + d.honest.precision.toFixed(2) + ". Takes all the weight." : "Waiting for reveal.";
+    document.getElementById("det-copycat").textContent = show ? "Commitment invalid. Copied answer does not match its hash." : "Waiting for reveal.";
+    document.getElementById("det-flagger").textContent = show ? d.flagger.true_positives + " true flags, " + d.flagger.false_positives + " innocents flagged, precision " + d.flagger.precision.toFixed(2) + "." : "Waiting for reveal.";
+    document.getElementById("card-honest").classList.toggle("win", !!show);
+  }
+
+  bPlant.addEventListener("click", function () {
+    bPlant.disabled = true; bCommit.disabled = false; bReset.disabled = false;
+    status.textContent = "Ring planted. 24 ring members hide among 76 innocents. Decoys share a big exchange funder or post the same trending text, so one signal proves nothing. Miners see the graph, not the truth.";
+  });
+  bCommit.addEventListener("click", function () {
+    bCommit.disabled = true; bReveal.disabled = false;
+    status.textContent = "Answers committed. Each miner sent a hash of its answer and salt before seeing anyone else's. The copycat is already stuck, it cannot change its answer after the honest reveal.";
+  });
+  bReveal.addEventListener("click", function () {
+    bReveal.disabled = true;
+    nodes.forEach(function (n, idx) {
+      if (n.ring) {
+        var tx = handX + (idx - RING / 2) * 17, ty = 318 - (idx % 3) * 10;
+        n.el.setAttribute("cx", tx); n.el.setAttribute("cy", ty);
+        n.el.setAttribute("fill", "#e4572e");
+        n.e1.setAttribute("cx", tx - 2.4); n.e1.setAttribute("cy", ty - 1);
+        n.e2.setAttribute("cx", tx + 2.4); n.e2.setAttribute("cy", ty - 1);
+        n.line.setAttribute("x1", tx); n.line.setAttribute("y1", ty);
+        n.line.setAttribute("opacity", "0.75");
+      } else {
+        n.el.setAttribute("fill", "#5d6b5f");
+      }
+    });
+    var hand = document.getElementById("hand-shape");
+    if (hand) hand.style.opacity = "1";
+    setScores(true);
+    status.textContent = "Revealed and scored against planted truth. Flagged ring members collapse into one hand. Honest miner 0.4583 with zero false flags takes all the weight. Copycat 0. Flag everything 0, 76 innocents flagged at triple cost.";
+  });
+  bReset.addEventListener("click", function () {
+    seed = 42;
+    nodes.forEach(function (n) { n.x = 30 + rnd() * 500; n.y = 26 + rnd() * 300; });
+    draw(); setScores(false);
+    bPlant.disabled = false; bCommit.disabled = true; bReveal.disabled = true; bReset.disabled = true;
+    status.textContent = "No round planted yet. Click plant a ring. The validator hides 24 ring members among 76 innocents, including decoys who share one strong signal.";
+  });
+})();
+</script>
+</body>
+</html>

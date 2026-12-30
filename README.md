@@ -1,0 +1,90 @@
+# Socknet
+
+Airdrop and reward programmes pay fake crowds because proving that many wallets and accounts are one hand is nobody's paid job.
+
+Socknet is a Bittensor subnet that pays miners only for a sybil ring a validator can prove. It covers both kinds of fake crowd. Wallet sybil means many wallets, one hand, shown by funding source, timing, amounts and shared counterparties. Social sybil means many accounts, one hand, shown by coordinated posting times, near identical text, follow graphs and account age patterns.
+
+## How it works
+
+1. The validator plants synthetic wallet rings and social rings with known members, mixed into innocent controls. Some innocents share a big exchange funder or post at busy times, so one weak signal never convicts anyone.
+2. Miners analyse the graph and first send a hash commitment of their answer. Only after commitments close do they reveal the answer and salt.
+3. The validator checks each reveal against its commitment, then scores it against the planted truth.
+4. Scores become weights, and the validator sets weights on chain once per tempo.
+
+## Incentive design
+
+- Paid only for a proven ring. Ground truth is planted, so scoring is exact, not opinion.
+- Flagging an innocent costs three times what missing a ring member costs. Flagging everyone scores zero.
+- Copying fails twice. A copied answer does not match the copier's earlier commitment, and exact duplicate answers after the first committer score zero. Near duplicates are cut to a tenth.
+- One shared signal is not enough. The reference miner needs several independent signals to agree before it clusters two nodes.
+
+Rings are planted at three difficulty levels. Easy rings share one funder, tight timing and near identical text. Medium rings use two funders, noisy amounts, paraphrased text, one weak member per ring and decoy innocents. Hard rings use three funders including popular exchanges shared with innocents, wide timing, partial counterparty overlap, quiet members, and decoys who share a ring funder or post the same trending text at the same time. Node ids are opaque, so nothing in an id reveals ring membership.
+
+Measured locally, 50 seeds per difficulty, 100 nodes and 24 ring members per round, reference miner:
+
+| Difficulty | Score min / avg / max | Precision avg | Recall avg | False flags in 50 rounds |
+|---|---|---|---|---|
+| Easy | 0.875 / 0.978 / 1.000 | 0.993 | 1.000 | 9 |
+| Medium | 0.542 / 0.847 / 1.000 | 0.995 | 0.862 | 6 |
+| Hard | 0.250 / 0.550 / 0.833 | 0.996 | 0.558 | 3 |
+
+Hard rounds are meant to be missed in part. Precision stays high because flagging an innocent costs three times a miss, and the reference miner needs at least three independent signal families before it clusters two nodes.
+
+Local proof, hard difficulty, seed 42, 100 nodes, 4 planted rings, 24 ring members:
+
+| Miner | Score | Weight | True flags | False flags |
+|---|---|---|---|---|
+| Honest | 0.4583 | 1.0000 | 11 | 0 |
+| Copycat | 0.0000 | 0.0000 | 0 | 0 |
+| Flag everything | 0.0000 | 0.0000 | 24 | 76 |
+
+## Run it locally
+
+No chain, no wallet, no install needed for the core. Python 3.10 or newer.
+
+```bash
+python3 -m socknet.simulation
+python3 -m unittest discover -s tests -v
+python3 neurons/validator.py
+python3 neurons/miner.py --port 8091
+```
+
+The simulation writes `proof.json` in the repo root. That file is gitignored because it is generated. A snapshot copy lives at `site/proof.json` and is tracked, because the static proof page reads it. Refresh the snapshot after a new simulation run by copying the root file over it.
+
+## Run on Bittensor testnet
+
+Install the current SDK, which ships the library and btcli in one package:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install bittensor
+.venv/bin/btcli --version
+```
+
+Full wallet, faucet and subnet creation steps are in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
+
+## Honest limits
+
+- Planted rings prove a miner can detect the patterns the validator plants. Real rings that behave differently will be harder, and the generator must keep evolving. Even on hard planted rounds the reference miner only recalls about 56 percent of ring members on average. That is the honest state of the detector, not a staged perfect score.
+- Weak members are missed on purpose when their signals do not agree. Precision is bought with recall, because a false flag harms an innocent user and costs three times a miss in scoring.
+- A careful operator who funds wallets separately, staggers timing and writes unique posts can look innocent. Socknet raises the cost of faking a crowd, it does not make it impossible.
+- Social signals need public or consented data. Socknet does not scrape private data or evade platform limits.
+- The validator is a trust point in this first version. It holds the planted truth, so validator honesty matters until rounds are committed on chain before miners answer.
+- Testnet first. No mainnet subnet, no real funds, until the mechanism has run in public and survived other miners.
+
+## Layout
+
+- `socknet/protocol.py`, challenge, answer and commitment format.
+- `socknet/generator.py`, planted rings and innocent controls.
+- `socknet/miner.py`, reference detector.
+- `socknet/scoring.py`, precision weighted scoring and duplicate rules.
+- `socknet/validator.py`, one full round, chain free.
+- `socknet/simulation.py`, honest against copycat against flag everything.
+- `neurons/miner.py`, miner HTTP service.
+- `neurons/validator.py`, validator loop and weight setting.
+- `tests/test_socknet.py`, scoring and cheat tests.
+- `site/`, static proof page with judge path, logo and favicon. Live at https://socknet.vercel.app, or serve locally with `python3 -m http.server -d site`.
+- `docs/submission.md`, hackathon submission pack draft.
+- `docs/testnet.md`, wallet, faucet and subnet creation steps.
+
+Built for the Bittensor Global Hackathon, Track 1, Build a Subnet.
