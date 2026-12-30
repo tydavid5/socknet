@@ -2,7 +2,7 @@
 
 Bittensor Global Hackathon, Track 1, Build a Subnet. Deadline Jan 19, 2027, 16:59 WAT. Registered on HackQuest as tydavid5, solo.
 
-This is a draft pack only. Nothing in this file has been submitted, pushed, deployed or posted.
+This is a draft pack only. Nothing has been submitted on HackQuest. Updated Dec 31, 2026 with live testnet proof.
 
 ## Basics
 
@@ -11,6 +11,21 @@ This is a draft pack only. Nothing in this file has been submitted, pushed, depl
 - Why that team name: it matches the project name, it is short, and this is a solo entry by tydavid5, so a separate team brand would only add confusion.
 - Teammates: none, solo entry. If the form asks for usernames, leave the teammate field blank or enter only tydavid5 if the form forces a value. Owner to confirm on the live form.
 - Track: Track 1, Build a Subnet
+- Testnet NetUID: 825, live and started on Bittensor testnet Dec 30, 2026
+- Owner SS58: 5GFGU7VcoHp6AVFLUq5PMNSbypCmk9AuQFDxHym21jp5znVW
+- Repo: https://github.com/tydavid5/socknet
+- Site and demo: https://socknet.vercel.app
+- Miner endpoints: https://socknet-miner.vercel.app (full, UID 1), https://socknet-miner2.vercel.app (wallet_only, UID 2)
+- Logo: site/logo.svg, also https://socknet.vercel.app/logo.svg. Owner approved green glossy look Dec 30, 2026. Upload format and size rules still to confirm on live form.
+- Demo video file: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design. Awaiting owner verdict and upload destination. Not uploaded.
+
+## Live testnet proof
+
+Subnet 825 registered block 8775956, started, identity set, validator UID 0 permit true, full miner UID 1, wallet_only miner UID 2. Same medium challenge seed 42 over HTTPS: full miner score 0.9583, 23 true flags, 0 false flags. Wallet only miner score 0.4583, 11 true flags, 0 false flags. Weights proportional to score, 0.6765 and 0.3235, committed extrinsic 8776602-0007.
+
+Split incentive landed, read Dec 31, 2026 block 8777336 after epoch step 8777291. Revealed weights 0.6764693738516485 to UID 1 and 0.32353062614835154 to UID 2. UID 1 incentive 0.6764629587243458, emission 99.847436968 alpha. UID 2 incentive 0.32352178225375755, emission 47.753387002 alpha. Validator dividends 1.0. Both miners earn in proportion to score. Full detail in docs/testnet.md.
+
+Honest endpoint limit: chain stores raw IP 216.198.79.131:443 for both axons, Vercel routes by hostname and TLS SNI, hostname calling works, raw IP alone fails. Dedicated IP host is a spend decision, not done.
 
 ## Project description
 
@@ -87,13 +102,15 @@ OWNER INPUT NEEDED. The owner must write how he found this hackathon in his own 
 
 Socknet makes sybil detection a paid, scored job instead of a closed vendor score or a slow manual review. A validator plants rings with known members, miners commit to an answer before they can see anyone else's answer, and scoring is exact against the planted truth. Honest detection earns weight. Copying earns zero. Flagging everyone earns zero, because flagging an innocent costs three times what a miss costs.
 
-The first users to chase are teams about to run an airdrop, a points programme or a social reward campaign, because that is the moment when fake crowds cost real money and the team already knows it has the problem. The wedge is a small, checkable test. Show the planted ring, show the honest miner, the copycat and the flag everything miner side by side, and let the team see the scores before anyone talks about trust.
+This is already running on Bittensor testnet as NetUID 825, with two competing miners earning incentive in proportion to score, 0.6765 and 0.3235, read on chain Dec 31, 2026. The first users to chase are teams about to run an airdrop, a points programme or a social reward campaign, because that is the moment when fake crowds cost real money and the team already knows it has the problem. The wedge is a small, checkable test. Show the planted ring, show the honest miner, the copycat and the flag everything miner side by side, and let the team see the scores before anyone talks about trust.
 
 From there the path is testnet in public first, with other miners invited to beat the reference detector on harder planted rounds. Every new ring pattern the generator learns makes the next round harder to fake. The longer term product is scoring rounds that reward programmes can run before each campaign, so the check repeats with the campaign instead of ending after one audit. Two trust steps matter before real money is involved. Rounds should be committed on chain before miners answer, so the validator cannot move the truth, and social signals must stay limited to public or consented data.
 
-## Demo video script
+## Demo video
 
-Total length: about 2 minutes 45 seconds. Under the 3 minute limit. Record the screen large and clean, with no wallet mnemonic, no password and no private key visible in any shot. If the testnet subnet is not live when recording, say so plainly in the final shot and show the local proof only. Do not present a local run as a testnet run.
+Built: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design, no AI voice, original generated music. Scenes: fake crowd grows, strings collapse into one hand, wallet and social rings, plant commit reveal, honest 0.4583 against copycat 0 and flag everything 0 labelled simulation, false flag 3x, precision 0.996 recall 0.558, live testnet NetUID 825, end card site and repo. Awaiting owner verdict and upload destination, YouTube or other host owner chooses. Not uploaded. Storyboard in demo-video/storyboard.md.
+
+Original screen recording script kept below as fallback.
 
 ### Shot 1, 0:00 to 0:20, the problem
 
@@ -130,9 +147,18 @@ Total length: about 2 minutes 45 seconds. Under the 3 minute limit. Record the s
 - On screen: the honest limits in short lines, planted patterns only, careful operators can still look innocent, validator is a trust point in version one, testnet first.
 - Narration: "Socknet raises the cost of faking a crowd. It does not make it impossible. Testnet first, no real funds, until the mechanism has run in public and survived other miners."
 
-## Screenshot list
+## Screenshots
 
-Capture each screenshot clean, at a readable size, with no mnemonic, password, private key or personal account detail visible.
+Ready files in site/screenshots, green glossy site, click tested desktop and phone:
+- desktop-top.png, hero, logo, headline, flagged rings feed
+- desktop-judge.png, judge path plant commit reveal scores
+- desktop-full.png, full page
+- phone-top.png, phone hero
+- phone-judge.png, phone judge path
+- phone-full.png, phone full page
+Screenshots are gitignored locally, upload from local files at submission. Owner to pick final set. No mnemonic or private detail in any shot.
+
+Original capture list kept below.
 
 1. Planted round view. Must show 100 nodes, 4 planted rings and 24 ring members, with innocent controls visibly mixed in and at least one decoy innocent sharing a popular exchange funder.
 2. Detection view. Must show the signals used for one cluster, funding source, timing, amounts and shared counterparties for wallets, or posting times and text similarity for social accounts, so a judge can see that one signal alone does not convict.
@@ -140,11 +166,11 @@ Capture each screenshot clean, at a readable size, with no mnemonic, password, p
 4. Three miner proof view. Must show honest, copycat and flag everything side by side with score, weight, true flags and false flags from the seed 42 hard run.
 5. False flag penalty view. Must show the rule that flagging an innocent costs three times a miss, plus the hard difficulty averages, precision 0.996 and recall 0.558 across 50 seeds.
 6. Proof page view. Must show the proof page reading the proof data, with seed, difficulty, node count, ring count and weights visible in one frame.
-7. Testnet view, only if the subnet is live before submission. Must show the testnet NetUID and the validator and miner registered on it, with only public addresses visible. If it is not live, skip this screenshot and do not fake it.
+7. Testnet view: subnet 825 is live, validator UID 0, miners UID 1 and 2, split incentive proof in docs/testnet.md and README. Capture chain or docs proof frame before submission if form allows extra screenshot.
 
 ## Other information for organizers, draft
 
-Socknet is a solo entry built for Track 1. The core mechanism runs locally with no chain and no wallet, so judges can rerun the proof and the tests directly from the repo. The reference miner is deliberately conservative. It misses weak ring members when signals do not agree, because a false flag harms an innocent user and costs three times a miss in scoring. Testnet deployment steps are documented in the repo, and the subnet is testnet first with no real funds.
+Socknet is a solo entry built for Track 1. The core mechanism runs locally with no chain and no wallet, so judges can rerun the proof and the tests directly from the repo. The reference miner is deliberately conservative. It misses weak ring members when signals do not agree, because a false flag harms an innocent user and costs three times a miss in scoring. Live on Bittensor testnet as NetUID 825 with validator UID 0 and two miners earning split incentive by score, read on chain Dec 31, 2026. Testnet first, no real funds.
 
 ## Submission checklist
 
@@ -153,30 +179,33 @@ Socknet is a solo entry built for Track 1. The core mechanism runs locally with 
 | Team Name | Draft | Socknet, suggested in this pack, owner to confirm |
 | Teammates | Draft | None, solo entry as tydavid5, owner to confirm how the live form wants this filled |
 | Project Name | Ready | Socknet |
-| Project Logo | OWNER INPUT NEEDED | No logo supplied in this pack, owner to create or approve one |
+| Project Logo | Ready, confirm upload rules | site/logo.svg, green glossy approved, live at socknet.vercel.app/logo.svg |
 | Project Description | Draft | Full description in this pack, owner to approve final wording |
 | Track | Ready | Track 1, Build a Subnet |
 | Sector | OWNER INPUT NEEDED | Suggested identity and security, exact dropdown options unknown until read live, owner must verify |
 | Project Github Link | https://github.com/tydavid5/socknet | Public repo, pushed Dec 30, 2026 |
-| Demo Video | OWNER INPUT NEEDED | Pending, script in this pack, owner to record and upload |
+| Demo Video | OWNER VERDICT NEEDED | demo-video/socknet-pitch.mp4 75s built, awaiting owner approval and upload destination |
 | Project Website | Ready | https://socknet.vercel.app |
 | Demo Link | Ready | https://socknet.vercel.app |
-| Screenshots | Draft | Shot list in this pack, files still to capture |
-| Testnet NetUID, Track 1 only | OWNER INPUT NEEDED | Pending, subnet not created yet, steps in docs/testnet.md |
-| Bittensor wallet address SS58 | OWNER INPUT NEEDED | Pending, owner coldkey address to be supplied by the owner, public address only |
+| Screenshots | Ready, owner pick | site/screenshots desktop and phone top, judge, full |
+| Testnet NetUID, Track 1 only | Ready | 825 |
+| Bittensor wallet address SS58 | Ready | 5GFGU7VcoHp6AVFLUq5PMNSbypCmk9AuQFDxHym21jp5znVW |
 | Target users, market size and competitive landscape, within 100 words | Draft | 92 word answer in this pack, owner to approve |
 | How did you discover this hackathon | OWNER INPUT NEEDED | Placeholder only in this pack, owner must write this himself |
 | Other information for organizers | Draft | Draft text in this pack, owner to approve |
 
 ## Fields still needing owner input
 
-- Project Logo
-- Sector, after reading the live dropdown options
-- Project Github Link, pending push
-- Demo Video, pending recording and upload
-- Project Website, pending
-- Demo Link, pending proof page
-- Testnet NetUID, pending subnet creation
-- Bittensor wallet address SS58, pending owner wallet
-- How did you discover this hackathon, owner words only
-- Final approval of team name, teammates entry, project description, the 92 word answer, screenshots and other information text
+- Sector, exact dropdown options unknown until read live, suggested identity and security then infrastructure
+- Team name, suggested Socknet, owner confirm, and teammates field handling for solo tydavid5
+- How did you discover this hackathon, owner words only, do not guess
+- Demo video verdict on demo-video/socknet-pitch.mp4 and upload destination
+- Final approval of project description, 92 word target answer, pitch summary, screenshots pick, other information text, logo upload format
+
+## Prize and judging verification, Dec 31, 2026
+
+Official HackQuest page https://www.hackquest.io/hackathons/2026-Bittensor-Global-Hackathon, crawled Dec 30, 2026 23:56 UTC, verified: dates Nov 27, 2026 to Jan 19, 2027, deadlines UTC+8, $17,000 total pool, top three Build a Subnet teams fast track consideration for Bitstarter incubation subject to assessment, submission needs overview and track, open source repo and prototype, demo video, Track 1 live testnet NetUID, short pitch or written go to market summary. Roster lock Jan 19, 2027 11:59PM UTC+8, which is 16:59 WAT. Prize payout on chain USDC within 30 days of winner announcement, KYC and sanctions checks.
+
+Overall judging criteria verified on official page: market relevance and commercial potential 15 percent, incentive mechanism design 30 percent, suitability for Bittensor 10 percent, technical execution 25 percent, scalability and economic sustainability 10 percent, go to market strategy 10 percent. Page note says track specific criteria are on the Judging page. That track specific page was not accessible in fetched text, so track specific wording is unverified.
+
+Prize split: official page fetched text shows $17,000 total only, no per track split. Secondary sources consistently report Build a Subnet $11,000, 1st $7,000, 2nd $2,000, 3rd $1,000, plus 10 community prizes of $100, Tools $3,000, Apps $3,000. Sources checked Dec 31, 2026: taodaily.io Federation launch article, dapp.ing hackathon listing. Mark split as reported consistently, unverified on official page text. Verify on live HackQuest prize or judging tab before relying on it.
