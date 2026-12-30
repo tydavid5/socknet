@@ -61,7 +61,7 @@ python3 -m venv .venv
 .venv/bin/btcli --version
 ```
 
-Full wallet, faucet and subnet creation steps are in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
+Live on Bittensor testnet as NetUID 825, name Socknet, started Dec 30, 2026. Validator UID 0, miner UID 1. Full wallet, faucet and subnet steps are in `docs/testnet.md`. Test tokens only. Never point these commands at mainnet for this project.
 
 ## Honest limits
 

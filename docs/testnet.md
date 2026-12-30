@@ -55,3 +55,17 @@ These steps create keys. The owner runs them himself, on his own machine, and ke
 - Network endpoints: https://www.bittensor.com/docs/concepts/network
 - Migration to SDK 11: https://www.bittensor.com/docs/migration
 - btcli 11.3.18 local help output for subnet create, create-cost, register, wallet create, checked Dec 30, 2026.
+
+## Live testnet result, Dec 30, 2026
+
+- NetUID: 825 on Bittensor testnet, registered at block 8775956, registration tx 8775956-0006.
+- Creation cost paid: 1.0 test TAO, fee 0.001731779 test TAO. Owner coldkey 5GFGU7VcoHp6AVFLUq5PMNSbypCmk9AuQFDxHym21jp5znVW.
+- Validator hotkey 5CSqgvGRP1GPsHZaWp5rkabgvGoStUeYB62ixWsySsZgjCTr is UID 0. It was already registered as the subnet owner hotkey, so a separate validator registration was rejected as already registered and no extra burn was paid.
+- Miner hotkey 5CkNywFKBvvfpDbhrSwmMrZofK5rwvsTyq5oo1ggvZTioW39 is UID 1, registered at extrinsic 8775973-0007, burn 0.975280340 test TAO, fee 0.001197915 test TAO. The miner coldkey was funded with 1.2 test TAO from the owner coldkey first, transfer extrinsic 8775969-0008.
+- Balances after registration, read at blocks 8775974 to 8775975: owner 7.798 test TAO free, miner 0.231 test TAO free.
+- Identity set Dec 30, 2026, extrinsic 8775998-0006, fee 0.000101704 test TAO: name Socknet, description, website https://socknet.vercel.app, GitHub https://github.com/tydavid5/socknet, logo https://socknet.vercel.app/logo.svg.
+- Start schedule checked: start_call_delay 0, earliest start block 8775956. Subnet started Dec 30, 2026, extrinsic 8776001-0007, fee 0.000172344 test TAO. State read back as started, pool emission on, tempo 360, neurons 2 of 256.
+- Validator stake: 0.5 test TAO staked to validator hotkey on netuid 825, extrinsic 8776015-0007, fee 0.000944771 test TAO. Smaller protected stakes failed on slippage because the pool is tiny, so the successful stake used no slippage protection on testnet.
+- Miner endpoint: neurons/miner.py runs locally and answered a full commit and reveal round. This build machine has no inbound public port, its public address is proxy egress, so serve-axon was not published with a fake endpoint. Hosting route is a small VPS or Fly.io app running neurons/miner.py, then btcli tx serve-axon with that public IP and port.
+- Activation round, seed 42: miner score 0.9583, 23 true flags, 0 false flags, 1 miss, precision 1.0, commitment valid.
+- Weights set for miner UID 1 from that round, extrinsic 8776060-0006, timelocked commit reveal, fee 0. Metagraph read back at block 8776062: validator last_update 8776060, both neurons active. Validator permit still false at that read, permits update at epoch step, tempo 360 blocks.
