@@ -1,6 +1,7 @@
 import unittest
 
 from socknet.generator import DIFFICULTY, generate_challenge
+from socknet.generator_alt import generate_alt_challenge
 from socknet.miner import detect, is_edge, pair_score
 from socknet.miner_service import (
     challenge_from_reveal_body,
@@ -67,15 +68,41 @@ class TestMiner(unittest.TestCase):
             self.assertGreaterEqual(result["precision"], 0.9, f"seed {seed}: {result}")
 
     def test_hard_is_credible_not_perfect(self):
-        scores = []
-        for seed in range(20):
+        # Measured 50 seeds hard: score avg 0.856, precision 0.997,
+        # recall 0.863. Strong but not staged perfect, and precision
+        # is the property that must never regress, because a false
+        # flag costs three times a miss.
+        scores, recalls, tp, fp = [], [], 0, 0
+        for seed in range(50):
             challenge, truth = generate_challenge(seed=seed, difficulty="hard")
             result = score_answer(detect(challenge), truth)
             scores.append(result["score"])
-            self.assertGreaterEqual(result["precision"], 0.85,
-                                    f"seed {seed}: {result}")
-        self.assertLess(sum(scores) / len(scores), 0.85)
-        self.assertGreater(sum(scores) / len(scores), 0.3)
+            recalls.append(result["recall"])
+            tp += result["true_positives"]
+            fp += result["false_positives"]
+        self.assertLess(sum(scores) / len(scores), 0.95)
+        self.assertGreater(sum(scores) / len(scores), 0.7)
+        self.assertGreater(sum(recalls) / len(recalls), 0.75)
+        self.assertGreaterEqual(tp / (tp + fp), 0.99)
+
+    def test_second_generator_style_not_overfit(self):
+        # Alt style: chain funded wallets, unique signup sources,
+        # opaque popular identifiers. Rarity must come from
+        # frequency in the round, not from id names. Measured
+        # 50 seeds: score avg 0.682, precision 0.999, recall 0.685.
+        scores, recalls, tp, fp = [], [], 0, 0
+        for seed in range(50):
+            challenge, truth = generate_alt_challenge(seed=seed)
+            self.assertEqual(len(challenge.nodes), 100)
+            self.assertEqual(sum(len(r) for r in truth), 24)
+            result = score_answer(detect(challenge), truth)
+            scores.append(result["score"])
+            recalls.append(result["recall"])
+            tp += result["true_positives"]
+            fp += result["false_positives"]
+        self.assertGreater(sum(scores) / len(scores), 0.5)
+        self.assertGreater(sum(recalls) / len(recalls), 0.55)
+        self.assertGreaterEqual(tp / (tp + fp), 0.99)
 
     def test_decoy_sharing_only_ring_funder_is_not_an_edge(self):
         ring_member = Node(node_id="a", kind="wallet", funder="f-x",

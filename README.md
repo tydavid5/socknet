@@ -24,17 +24,17 @@ Measured locally, 50 seeds per difficulty, 100 nodes and 24 ring members per rou
 
 | Difficulty | Score min / avg / max | Precision avg | Recall avg | False flags in 50 rounds |
 |---|---|---|---|---|
-| Easy | 0.875 / 0.978 / 1.000 | 0.993 | 1.000 | 9 |
-| Medium | 0.542 / 0.847 / 1.000 | 0.995 | 0.862 | 6 |
-| Hard | 0.250 / 0.550 / 0.833 | 0.996 | 0.558 | 3 |
+| Easy | 0.875 / 0.993 / 1.000 | 0.998 | 1.000 | 3 |
+| Medium | 0.542 / 0.942 / 1.000 | 0.996 | 0.954 | 5 |
+| Hard | 0.583 / 0.856 / 1.000 | 0.997 | 0.863 | 3 |
 
-Hard rounds are meant to be missed in part. Precision stays high because flagging an innocent costs three times a miss, and the reference miner needs at least three independent signal families before it clusters two nodes.
+Hard rounds are still missed in part. Precision stays high because flagging an innocent costs three times a miss. Rarity comes from frequency in the round, not id names: a shared rare counterparty is strong evidence, a shared popular exchange or trending phrase is not, and edges or cluster expansion without a rare identifier link must clear a much higher bar. A second generator style with chain funded wallets, unique signup sources and opaque popular identifiers checks the detector is not overfit to one ring style. On that style the miner scores 0.682 average at 0.999 precision and 0.685 recall, where the previous prefix based miner scored 0.258 at 0.799 precision. Full before and after tables, held out seeds and rejected variants are in `docs/benchmark.md`.
 
 Local proof, hard difficulty, seed 42, 100 nodes, 4 planted rings, 24 ring members:
 
 | Miner | Score | Weight | True flags | False flags |
 |---|---|---|---|---|
-| Honest | 0.4583 | 1.0000 | 11 | 0 |
+| Honest | 0.8750 | 1.0000 | 21 | 0 |
 | Copycat | 0.0000 | 0.0000 | 0 | 0 |
 | Flag everything | 0.0000 | 0.0000 | 24 | 76 |
 
@@ -69,7 +69,7 @@ Split incentive landed, read on chain Dec 31, 2026 at block 8777336, after the e
 
 ## Honest limits
 
-- Planted rings prove a miner can detect the patterns the validator plants. Real rings that behave differently will be harder, and the generator must keep evolving. Even on hard planted rounds the reference miner only recalls about 56 percent of ring members on average. That is the honest state of the detector, not a staged perfect score.
+- Planted rings prove a miner can detect the patterns the validator plants. Real rings that behave differently will be harder, and the generator must keep evolving. Even on hard planted rounds the reference miner recalls about 86 percent of ring members on average, and about 69 percent on the second generator style. That is the honest state of the detector, not a staged perfect score.
 - Weak members are missed on purpose when their signals do not agree. Precision is bought with recall, because a false flag harms an innocent user and costs three times a miss in scoring.
 - A careful operator who funds wallets separately, staggers timing and writes unique posts can look innocent. Socknet raises the cost of faking a crowd, it does not make it impossible.
 - Social signals need public or consented data. Socknet does not scrape private data or evade platform limits.
@@ -80,6 +80,8 @@ Split incentive landed, read on chain Dec 31, 2026 at block 8777336, after the e
 
 - `socknet/protocol.py`, challenge, answer and commitment format.
 - `socknet/generator.py`, planted rings and innocent controls.
+- `socknet/generator_alt.py`, second ring style used to test detector overfit.
+- `docs/benchmark.md`, measured before and after miner benchmark.
 - `socknet/miner.py`, reference detector.
 - `socknet/scoring.py`, precision weighted scoring and duplicate rules.
 - `socknet/validator.py`, one full round, chain free.

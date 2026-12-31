@@ -143,6 +143,21 @@
   .hero { position: relative; }
   .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 28%, rgba(255,255,255,.055) 46%, transparent 62%); transform: translateX(-18%); animation: heroSheen 7s ease-in-out infinite; }
   @keyframes heroSheen { 0%,100% { transform: translateX(-22%); opacity: .25; } 50% { transform: translateX(22%); opacity: .8; } }
+
+  .chain-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .chain-card { background:linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.018) 42%, rgba(31,170,89,.06)), #141816; border:1px solid rgba(127,227,174,.24); border-radius:16px; padding:20px; box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 18px 38px rgba(0,0,0,.30); transition:transform .22s ease,border-color .22s ease; }
+  .chain-card:hover { transform:translateY(-3px); border-color:rgba(127,227,174,.5); }
+  .chain-card .uid { font-size:12px; font-weight:850; letter-spacing:1.4px; text-transform:uppercase; color:#7fe3ae; }
+  .chain-card h3 { font-size:21px; margin:7px 0 4px; }
+  .chain-card .role { color:#a3a099; font-size:13.5px; margin-bottom:16px; }
+  .metric { display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-top:1px solid rgba(255,255,255,.08); font-size:14px; }
+  .metric span { color:#a3a099; } .metric b { color:#fff; text-align:right; }
+  .weightbar { height:12px; border-radius:999px; overflow:hidden; display:flex; background:#242824; margin:18px 0 8px; box-shadow:inset 0 1px 3px rgba(0,0,0,.6); }
+  .weightbar i { display:block; height:100%; background:linear-gradient(180deg,#54e394,#147a40); }
+  .weightbar i.second { background:linear-gradient(180deg,#c9c5bd,#6f6b64); }
+  .chain-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .snapshot-tag { display:inline-block; font-size:11px; font-weight:850; letter-spacing:1px; text-transform:uppercase; color:#0e0e10; background:linear-gradient(180deg,#a7f3c5,#54e394); border-radius:6px; padding:3px 7px; margin-left:8px; vertical-align:2px; }
+  @media (max-width:860px){ .chain-grid{grid-template-columns:1fr;} }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
     .reveal { opacity:1; transform:none; }
@@ -173,12 +188,13 @@
     <img src="logo.svg" alt="Socknet logo">
     <div class="brand">Socknet<small>Many faces. One hand.</small></div>
     <nav>
+      <a href="#testnet">Testnet proof</a>
       <a href="#judge">Judge path</a>
       <a href="#how">How it works</a>
       <a href="#proof">Proof</a>
       <a href="#limits">Limits</a>
     </nav>
-    <span class="pill">Track 1 subnet</span>
+    <span class="pill">NetUID 825 testnet</span>
   </div>
 </header>
 
@@ -192,7 +208,7 @@
         <a class="btn primary" href="#judge">Run the judge path</a>
         <a class="btn" href="#proof">See measured proof</a>
       </div>
-      <p class="hero-note">Wallet rings and social rings. Planted ground truth, commit then reveal, precision first. Numbers on this page are from local simulation rounds, labelled as simulation.</p>
+      <p class="hero-note">Wallet rings and social rings. Planted ground truth, commit then reveal, precision first. Simulation numbers are labelled simulation. Testnet proof below is a dated chain snapshot.</p>
       <div class="hero-graph" aria-label="Animated simulation ring graph">
         <div class="cap"><span><span class="live-dot"></span>Ring watch</span><b>Simulation</b></div>
         <svg id="heroGraph" viewBox="0 0 520 150" role="img" aria-label="Face nodes on strings collapsing into one hand"></svg>
@@ -226,11 +242,46 @@
   </div>
 
   <div class="numbers reveal" aria-label="Measured simulation numbers">
-    <div class="num"><div class="big count" data-target="0.996" data-decimals="3">0.996</div><div class="label">Precision, hard rounds average, 50 seeds. Almost no innocents flagged.</div></div>
-    <div class="num"><div class="big count" data-target="0.558" data-decimals="3">0.558</div><div class="label">Recall, hard rounds average. Real misses, stated plainly.</div></div>
+    <div class="num"><div class="big count" data-target="0.997" data-decimals="3">0.997</div><div class="label">Precision, hard rounds average, 50 seeds. Almost no innocents flagged.</div></div>
+    <div class="num"><div class="big count" data-target="0.863" data-decimals="3">0.863</div><div class="label">Recall, hard rounds average. Real misses, stated plainly.</div></div>
     <div class="num"><div class="big hot count" data-target="3" data-decimals="0" data-suffix="x">3x</div><div class="label">Cost of a false flag against a miss. Flagging everyone scores zero.</div></div>
     <div class="num"><div class="big count" data-target="0" data-decimals="0">0</div><div class="label">Copycat score. Commit then reveal, copied answers do not match.</div></div>
   </div>
+
+
+  <section id="testnet" class="reveal">
+    <h2>Live on testnet. NetUID 825.<span class="snapshot-tag">Chain snapshot</span></h2>
+    <p class="sub">Subnet started on Bittensor testnet, emission on. Two miners competed on the same planted challenge, medium difficulty, seed 42. Better detection earned more. Snapshot read Dec 31, 2026 at block 8777336. This panel is a dated snapshot, not a real time feed.</p>
+    <div class="chain-grid">
+      <div class="chain-card">
+        <div class="uid">Validator, UID 0</div><h3>Permit true</h3><p class="role">Plants rings, scores reveals, sets weights.</p>
+        <div class="metric"><span>Subnet</span><b>825, started</b></div>
+        <div class="metric"><span>Dividends</span><b>1.0</b></div>
+        <div class="metric"><span>Emission</span><b>147.60 alpha</b></div>
+      </div>
+      <div class="chain-card">
+        <div class="uid">Miner, UID 1</div><h3>Full detector</h3><p class="role">Wallet rings and social rings. 23 true flags, 0 false flags.</p>
+        <div class="metric"><span>Score</span><b>0.9583</b></div>
+        <div class="metric"><span>Weight</span><b>0.6765</b></div>
+        <div class="metric"><span>Incentive</span><b>0.6765</b></div>
+        <div class="metric"><span>Emission</span><b>99.85 alpha</b></div>
+      </div>
+      <div class="chain-card">
+        <div class="uid">Miner, UID 2</div><h3>Wallet only</h3><p class="role">Ignores social nodes. 11 true flags, 0 false flags.</p>
+        <div class="metric"><span>Score</span><b>0.4583</b></div>
+        <div class="metric"><span>Weight</span><b>0.3235</b></div>
+        <div class="metric"><span>Incentive</span><b>0.3235</b></div>
+        <div class="metric"><span>Emission</span><b>47.75 alpha</b></div>
+      </div>
+    </div>
+    <div class="weightbar" aria-label="Weights split, UID 1 0.6765 and UID 2 0.3235"><i style="width:67.65%"></i><i class="second" style="width:32.35%"></i></div>
+    <p class="sub">Weights split by score: UID 1 gets 0.6765, UID 2 gets 0.3235. Both miners earn, the better detector earns more, and neither flagged an innocent.</p>
+    <div class="chain-links">
+      <a class="btn" href="https://socknet-miner.vercel.app/health" target="_blank" rel="noopener">Miner UID 1 health</a>
+      <a class="btn" href="https://socknet-miner2.vercel.app/health" target="_blank" rel="noopener">Miner UID 2 health</a>
+      <a class="btn primary" href="https://github.com/tydavid5/socknet" target="_blank" rel="noopener">Open source repo</a>
+    </div>
+  </section>
 
   <section id="judge" class="reveal">
     <h2>Judge path, three clicks</h2>
@@ -275,13 +326,13 @@
       <table>
         <thead><tr><th>Difficulty</th><th>Score min / avg / max</th><th>Precision avg</th><th>Recall avg</th><th>False flags in 50 rounds</th></tr></thead>
         <tbody>
-          <tr><td>Easy</td><td>0.875 / 0.978 / 1.000</td><td>0.993</td><td>1.000</td><td>9</td></tr>
-          <tr><td>Medium</td><td>0.542 / 0.847 / 1.000</td><td>0.995</td><td>0.862</td><td>6</td></tr>
-          <tr><td>Hard</td><td>0.250 / 0.550 / 0.833</td><td>0.996</td><td>0.558</td><td>3</td></tr>
+          <tr><td>Easy</td><td>0.875 / 0.993 / 1.000</td><td>0.998</td><td>1.000</td><td>3</td></tr>
+          <tr><td>Medium</td><td>0.542 / 0.942 / 1.000</td><td>0.996</td><td>0.954</td><td>5</td></tr>
+          <tr><td>Hard</td><td>0.583 / 0.856 / 1.000</td><td>0.997</td><td>0.863</td><td>3</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="sub" style="margin-top:16px;">Round sim-42 in full: honest miner flags 11 of 24 ring members, 0 innocents, score 0.4583, takes all the weight. Copycat scores 0, commitment invalid. Flag everything catches all 24 and 76 innocents, precision 0.24, score 0.</p>
+    <p class="sub" style="margin-top:16px;">Round sim-42 in full: honest miner flags 21 of 24 ring members, 0 innocents, score 0.8750, takes all the weight. Copycat scores 0, commitment invalid. Flag everything catches all 24 and 76 innocents, precision 0.24, score 0.</p>
   </section>
 
   <section id="limits" class="reveal">
@@ -289,7 +340,7 @@
     <p class="sub">What Socknet does not do, stated before a judge has to find it.</p>
     <div class="limits">
       <div class="card"><h3>Planted truth, evolving rings</h3><p>Planted rings prove a miner detects the patterns the validator plants. Real rings that behave differently are harder, so the generator must keep evolving.</p></div>
-      <div class="card"><h3>Precision bought with recall</h3><p>Weak members are missed on purpose when signals do not agree. On hard rounds the reference miner recalls about 56 percent.</p></div>
+      <div class="card"><h3>Precision bought with recall</h3><p>Weak members are missed on purpose when signals do not agree. On hard rounds the reference miner recalls about 86 percent.</p></div>
       <div class="card"><h3>Careful operators still pass</h3><p>Separate funding, staggered timing and unique posts can look innocent. Socknet raises the cost of faking a crowd, it does not make it impossible.</p></div>
       <div class="card"><h3>Validator is a trust point</h3><p>The validator holds the planted truth in this first version. Rounds should be committed on chain before miners answer. Social signals use public or consented data only.</p></div>
     </div>
@@ -299,8 +350,8 @@
 <footer>
   <div class="wrap foot">
     <img src="logo.svg" alt="Socknet logo">
-    <span><b>Socknet.</b> Built for the Bittensor Global Hackathon, Track 1, Build a Subnet. Testnet subnet creation pending test TAO, no mainnet, no real funds.</span>
-    <span>All numbers on this page are local simulation data, labelled simulation.</span>
+    <span><b>Socknet.</b> Built for the Bittensor Global Hackathon, Track 1, Build a Subnet. Live on Bittensor testnet as NetUID 825. No mainnet, no real funds.</span>
+    <span>Simulation data and dated testnet snapshot are labelled separately.</span>
   </div>
 </footer>
 
@@ -308,7 +359,7 @@
 (function () {
   var fallback = {
     detail: {
-      honest: { final_score: 0.4583, true_positives: 11, false_positives: 0, precision: 1.0, recall: 0.4583, commitment_valid: true },
+      honest: { final_score: 0.875, true_positives: 21, false_positives: 0, precision: 1.0, recall: 0.875, commitment_valid: true },
       copycat: { final_score: 0.0, true_positives: 0, false_positives: 0, precision: 0.0, recall: 0.0, commitment_valid: false },
       flagger: { final_score: 0.0, true_positives: 24, false_positives: 76, precision: 0.24, recall: 1.0, commitment_valid: true }
     },
@@ -433,7 +484,7 @@
     var hand = document.getElementById("hand-shape");
     if (hand) hand.style.opacity = "1";
     setScores(true);
-    status.textContent = "Revealed and scored against planted truth. Flagged ring members collapse into one hand. Honest miner 0.4583 with zero false flags takes all the weight. Copycat 0. Flag everything 0, 76 innocents flagged at triple cost.";
+    status.textContent = "Revealed and scored against planted truth. Flagged ring members collapse into one hand. Honest miner 0.8750 with zero false flags takes all the weight. Copycat 0. Flag everything 0, 76 innocents flagged at triple cost.";
   });
   bReset.addEventListener("click", function () {
     seed = 42;

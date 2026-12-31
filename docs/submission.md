@@ -17,7 +17,7 @@ This is a draft pack only. Nothing has been submitted on HackQuest. Updated Dec 
 - Site and demo: https://socknet.vercel.app
 - Miner endpoints: https://socknet-miner.vercel.app (full, UID 1), https://socknet-miner2.vercel.app (wallet_only, UID 2)
 - Logo: site/logo.svg, also https://socknet.vercel.app/logo.svg. Owner approved green glossy look Dec 30, 2026. Upload format and size rules still to confirm on live form.
-- Demo video file: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design. Awaiting owner verdict and upload destination. Not uploaded.
+- Demo video file: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design. Numbers in video are outdated after recall improvement, honest 0.8750, precision 0.997, recall 0.863 now. Awaiting owner verdict, re-render decision and upload destination. Not uploaded.
 
 ## Live testnet proof
 
@@ -55,23 +55,23 @@ Measured locally, 50 seeds per difficulty, 100 nodes and 24 ring members per rou
 
 | Difficulty | Score min / avg / max | Precision avg | Recall avg | False flags in 50 rounds |
 | - | - | - | - | - |
-| Easy | 0.875 / 0.978 / 1.000 | 0.993 | 1.000 | 9 |
-| Medium | 0.542 / 0.847 / 1.000 | 0.995 | 0.862 | 6 |
-| Hard | 0.250 / 0.550 / 0.833 | 0.996 | 0.558 | 3 |
+| Easy | 0.875 / 0.993 / 1.000 | 0.998 | 1.000 | 3 |
+| Medium | 0.542 / 0.942 / 1.000 | 0.996 | 0.954 | 5 |
+| Hard | 0.583 / 0.856 / 1.000 | 0.997 | 0.863 | 3 |
 
 Local proof, hard difficulty, seed 42, 100 nodes, 4 planted rings, 24 ring members:
 
 | Miner | Score | Weight | True flags | False flags |
 | - | - | - | - | - |
-| Honest | 0.4583 | 1.0000 | 11 | 0 |
+| Honest | 0.8750 | 1.0000 | 21 | 0 |
 | Copycat | 0.0000 | 0.0000 | 0 | 0 |
 | Flag everything | 0.0000 | 0.0000 | 24 | 76 |
 
-The same proof run shows the honest miner missed 13 ring members, with precision 1.0 and recall 0.4583. The copycat commitment was invalid, so its score and weight were both zero. The flag everything miner found all 24 ring members and falsely flagged 76 innocent nodes, with precision 0.24 and recall 1.0, and still scored zero.
+The same proof run shows the honest miner missed 3 ring members, with precision 1.0 and recall 0.875. The copycat commitment was invalid, so its score and weight were both zero. The flag everything miner found all 24 ring members and falsely flagged 76 innocent nodes, with precision 0.24 and recall 1.0, and still scored zero.
 
 ### Honest limits
 
-- Planted rings prove a miner can detect the patterns the validator plants. Real rings that behave differently will be harder, and the generator must keep evolving. Even on hard planted rounds the reference miner only recalls about 56 percent of ring members on average. That is the honest state of the detector, not a staged perfect score.
+- Planted rings prove a miner can detect the patterns the validator plants. Real rings that behave differently will be harder, and the generator must keep evolving. Even on hard planted rounds the reference miner recalls about 86 percent of ring members on average. That is the honest state of the detector, not a staged perfect score.
 - Weak members are missed on purpose when their signals do not agree. Precision is bought with recall, because a false flag harms an innocent user and costs three times a miss in scoring.
 - A careful operator who funds wallets separately, staggers timing and writes unique posts can look innocent. Socknet raises the cost of faking a crowd, it does not make it impossible.
 - Social signals need public or consented data. Socknet does not scrape private data or evade platform limits.
@@ -108,7 +108,7 @@ From there the path is testnet in public first, with other miners invited to bea
 
 ## Demo video
 
-Built: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design, no AI voice, original generated music. Scenes: fake crowd grows, strings collapse into one hand, wallet and social rings, plant commit reveal, honest 0.4583 against copycat 0 and flag everything 0 labelled simulation, false flag 3x, precision 0.996 recall 0.558, live testnet NetUID 825, end card site and repo. Awaiting owner verdict and upload destination, YouTube or other host owner chooses. Not uploaded. Storyboard in demo-video/storyboard.md.
+Built: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design, no AI voice, original generated music. Scenes: fake crowd grows, strings collapse into one hand, wallet and social rings, plant commit reveal, honest 0.4583 against copycat 0 and flag everything 0 labelled simulation, false flag 3x, precision 0.996 recall 0.558, live testnet NetUID 825, end card site and repo. Numbers in video are outdated after recall improvement, honest 0.8750, precision 0.997, recall 0.863 now. Awaiting owner verdict, re-render decision and upload destination, YouTube or other host owner chooses. Not uploaded. Storyboard in demo-video/storyboard.md.
 
 Original screen recording script kept below as fallback.
 
@@ -129,13 +129,13 @@ Original screen recording script kept below as fallback.
 
 ### Shot 4, 1:15 to 1:50, honest against copycat against flag everything
 
-- On screen: the seed 42 hard proof table. Honest, score 0.4583, weight 1.0000, 11 true flags, 0 false flags. Copycat, score 0, weight 0. Flag everything, score 0, weight 0, 24 true flags and 76 false flags.
-- Narration: "On a hard planted round, the honest miner found 11 of 24 ring members and flagged no innocent. The copycat scored zero because the copied answer did not match its earlier commitment. Flagging everyone also scored zero."
+- On screen: the seed 42 hard proof table. Honest, score 0.8750, weight 1.0000, 21 true flags, 0 false flags. Copycat, score 0, weight 0. Flag everything, score 0, weight 0, 24 true flags and 76 false flags.
+- Narration: "On a hard planted round, the honest miner found 21 of 24 ring members and flagged no innocent. The copycat scored zero because the copied answer did not match its earlier commitment. Flagging everyone also scored zero."
 
 ### Shot 5, 1:50 to 2:10, the false flag penalty
 
-- On screen: the scoring rule in plain words, flagging an innocent costs three times what missing a ring member costs, with the hard round averages beside it, precision 0.996 and recall 0.558 across 50 seeds.
-- Narration: "Flagging an innocent costs three times what a miss costs. That is why precision stays high and recall is bought down on purpose. On hard rounds the reference miner recalls about 56 percent. That is the honest state, not a staged perfect score."
+- On screen: the scoring rule in plain words, flagging an innocent costs three times what missing a ring member costs, with the hard round averages beside it, precision 0.997 and recall 0.863 across 50 seeds.
+- Narration: "Flagging an innocent costs three times what a miss costs. That is why precision stays high and recall is bought down on purpose. On hard rounds the reference miner recalls about 86 percent. That is the honest state, not a staged perfect score."
 
 ### Shot 6, 2:10 to 2:30, the proof page
 
@@ -164,7 +164,7 @@ Original capture list kept below.
 2. Detection view. Must show the signals used for one cluster, funding source, timing, amounts and shared counterparties for wallets, or posting times and text similarity for social accounts, so a judge can see that one signal alone does not convict.
 3. Commitment view. Must show a miner hash commitment being sent before the reveal, and the reveal being checked against that commitment.
 4. Three miner proof view. Must show honest, copycat and flag everything side by side with score, weight, true flags and false flags from the seed 42 hard run.
-5. False flag penalty view. Must show the rule that flagging an innocent costs three times a miss, plus the hard difficulty averages, precision 0.996 and recall 0.558 across 50 seeds.
+5. False flag penalty view. Must show the rule that flagging an innocent costs three times a miss, plus the hard difficulty averages, precision 0.997 and recall 0.863 across 50 seeds.
 6. Proof page view. Must show the proof page reading the proof data, with seed, difficulty, node count, ring count and weights visible in one frame.
 7. Testnet view: subnet 825 is live, validator UID 0, miners UID 1 and 2, split incentive proof in docs/testnet.md and README. Capture chain or docs proof frame before submission if form allows extra screenshot.
 
