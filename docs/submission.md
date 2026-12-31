@@ -17,7 +17,7 @@ This is a draft pack only. Nothing has been submitted on HackQuest. Updated Dec 
 - Site and demo: https://socknet.vercel.app
 - Miner endpoints: https://socknet-miner.vercel.app (full, UID 1), https://socknet-miner2.vercel.app (wallet_only, UID 2)
 - Logo: site/logo.svg, also https://socknet.vercel.app/logo.svg. Owner approved green glossy look Dec 30, 2026. Upload format and size rules still to confirm on live form.
-- Demo video file: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design. Numbers in video are outdated after recall improvement, honest 0.8750, precision 0.997, recall 0.863 now. Awaiting owner verdict, re-render decision and upload destination. Not uploaded.
+- Demo video file: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design. Rerendered Dec 31, 2026 with current numbers, honest 0.875, precision 0.997, recall 0.863, split incentive 0.6765 and 0.3235. Awaiting owner final verdict and upload destination. Not uploaded.
 
 ## Live testnet proof
 
@@ -108,7 +108,7 @@ From there the path is testnet in public first, with other miners invited to bea
 
 ## Demo video
 
-Built: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design, no AI voice, original generated music. Scenes: fake crowd grows, strings collapse into one hand, wallet and social rings, plant commit reveal, honest 0.4583 against copycat 0 and flag everything 0 labelled simulation, false flag 3x, precision 0.996 recall 0.558, live testnet NetUID 825, end card site and repo. Numbers in video are outdated after recall improvement, honest 0.8750, precision 0.997, recall 0.863 now. Awaiting owner verdict, re-render decision and upload destination, YouTube or other host owner chooses. Not uploaded. Storyboard in demo-video/storyboard.md.
+Built: demo-video/socknet-pitch.mp4, 75 seconds, 1920x1080, pitch motion design, no AI voice, original generated music. Scenes: fake crowd grows, strings collapse into one hand, wallet and social rings, plant commit reveal, honest 0.875 against copycat 0 and flag everything 0 labelled hard seed 42, 21 true flags 0 false flags, false flag 3x, precision 0.997 recall 0.863, live testnet NetUID 825 split incentive 0.6765 and 0.3235, end card site and repo. Rerendered Dec 31, 2026. Awaiting owner final verdict and upload destination, YouTube or other host owner chooses. Not uploaded. Storyboard in demo-video/storyboard.md.
 
 Original screen recording script kept below as fallback.
 
