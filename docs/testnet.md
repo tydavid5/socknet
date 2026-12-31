@@ -1,6 +1,6 @@
 # Socknet testnet steps
 
-Verified Dec 30, 2026 against Bittensor docs and btcli 11.3.18 help output. Nothing here has been run yet. Test tokens only, no mainnet, no real money.
+Verified Dec 30, 2026 against Bittensor docs and btcli 11.3.18 help output. The steps below were run Dec 30, 2026 and Socknet is live on testnet as NetUID 825, see the live result sections at the end. Test tokens only, no mainnet, no real money.
 
 ## Facts
 

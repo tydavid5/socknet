@@ -36,7 +36,9 @@ def query_miner(base_url: str, hotkey: str, rnd: Round) -> None:
                    for k, v in proxies.items()}
         opener = urllib.request.build_opener(
             urllib.request.ProxyHandler(proxies))
-        with opener.open(req, timeout=90) as resp:
+        # Serverless miners can take about 100 seconds on a cold commit,
+        # measured Dec 31, 2026, so 90 seconds is not enough.
+        with opener.open(req, timeout=180) as resp:
             return json.loads(resp.read().decode())
 
     commit = post("/commit", rnd.challenge.to_json(), {"X-Miner-Hotkey": hotkey})
